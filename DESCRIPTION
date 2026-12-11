@@ -1,20 +1,31 @@
-Package: bst260project
-Title: project code and narrative
+Package: finalproject
+Title: Geographic Disparities in Public Health Risks in the United States
 Version: 0.0.5
 Authors@R:
-    person(given = "yourfirstname",
-           family = "lastname",
+    person(given = "William",
+           family = "Wu",
            role = c("aut", "cre"),
-           email = "youremail@gmail.com",
-           comment = c(ORCID = "0000-0002-1825-0097"))
-Description: provide text on what your project emphasizes and 
-	accomplishes in three or more complete sentences.
+           email = "yihui_wu@hsph.harvard.edu")
+Description: This project explores geographic differences in
+    public health risks in the United States. It examines
+    regional patterns in waterborne disease outbreaks and
+    homicide mortality. Data visualization and statistical
+    methods are used to study these differences and changes
+    over time.
 Depends: R (>= 4.5.0)
-Suggests: knitr, testthat, rmarkdown, pkgdown
+Imports:
+    dplyr,
+    ggplot2
+Suggests:
+    knitr,
+    testthat,
+    rmarkdown,
+    pkgdown,
+    quarto
 License: Artistic-2.0
 VignetteBuilder: quarto
 Encoding: UTF-8
-URL: https://github.com/vjcitn/bst260project-template
-BugReports: https://github.com/vjcitn/bst260project-template/issues
+URL: https://github.com/WilliamWu2002/finalproject
+BugReports: https://github.com/WilliamWu2002/finalproject/issues
 Config/roxygen2/version: 8.1.1
 Roxygen: list(markdown=TRUE)
