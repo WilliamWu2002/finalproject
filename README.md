@@ -1,12 +1,24 @@
-# bst260project-template
+# finalproject
 
-Instructions and template for projects for 2026 HSPH BST260
+This is my final project for BST260.
 
-Your project will be a working GitHub pages site that presents your interpretation
-of features of public health datasets.
+## About the projec
 
-Please see [instructions](https://vjcitn.github.io/bst260project-template/articles/instructions.html) to set up the infrastructure for your project and to learn about available datasets
+In this project, I want to explore how public health risks
+differ across regions in the United States. I am interested
+in regional differences in waterborne disease outbreaks
+and how homicide mortality changes over time.
 
-Please see [project suggestion text](https://vjcitn.github.io/bst260project-template/articles/stubs.html) for
-some suggestions of how you might proceed with project work on selected datasets.  More content will be
-added to this page in the near future.
+## Datasets
+
+- waterborne
+- cdcmurd
+
+## Methods
+
+I plan to use summary statistics, data visualization,
+and linear regression methods covered in class.
+
+## Author
+
+William Wu
