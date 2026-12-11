@@ -1,4 +1,4 @@
-# finalproject
+# Final project
 
 This is my final project for BST260.
 
