@@ -1,8 +1,11 @@
 ---
 title: "Regional Differences in Homicide Mortality"
 author: "William Wu"
+vignette: >
+  %\VignetteIndexEntry{Regional Differences in Homicide Mortality}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
 ---
-
 ## Introduction
 
 In this part of the project, I want to look at how homicide death rates differ across regions in the US. I am also interested in whether these differences have changed over time.

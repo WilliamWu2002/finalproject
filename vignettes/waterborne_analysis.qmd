@@ -1,6 +1,10 @@
 ---
-title: "Regional Differences in Waterborne Disease Outbreaks"
+title: "Regional Differences in Waterborne Disease"
 author: "William Wu"
+vignette: >
+  %\VignetteIndexEntry{Regional Differences in Waterborne Disease}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
 ---
 
 ## Introduction

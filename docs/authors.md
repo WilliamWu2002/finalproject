@@ -2,22 +2,21 @@
 
 ## Authors
 
-- **yourfirstname lastname**. Author, maintainer.
-  [](https://orcid.org/0000-0002-1825-0097)
+- **William Wu**. Author, maintainer.
 
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/vjcitn/bst260project-template/blob/HEAD/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/WilliamWu2002/finalproject/blob/HEAD/DESCRIPTION)
 
-lastname y (2026). *bst260project: project code and narrative*. R
-package version 0.0.5,
-<https://github.com/vjcitn/bst260project-template>.
+Wu W (2026). *finalproject: Geographic Disparities in Public Health
+Risks in the United States*. R package version 0.0.5,
+<https://williamwu2002.github.io/finalproject>.
 
     @Manual{,
-      title = {bst260project: project code and narrative},
-      author = {yourfirstname lastname},
+      title = {finalproject: Geographic Disparities in Public Health Risks in the United States},
+      author = {William Wu},
       year = {2026},
       note = {R package version 0.0.5},
-      url = {https://github.com/vjcitn/bst260project-template},
+      url = {https://williamwu2002.github.io/finalproject},
     }

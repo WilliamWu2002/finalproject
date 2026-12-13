@@ -10,12 +10,12 @@
 #' get_region(c("California", "NY", "Texas", "IL"))
 
 get_region <- function(state) {
-  index <- match(state, state.name)
+  index <- match(state, datasets::state.name)
   
   missing <- is.na(index)
-  index[missing] <- match(state[missing], state.abb)
+  index[missing] <- match(state[missing], datasets::state.abb)
   
-  region <- as.character(state.region[index])
+  region <- as.character(datasets::state.region[index])
   
   region[which(state %in% c("District of Columbia", "DC"))] <- "South"
   region[which(region == "North Central")] <- "Midwest"
