@@ -56,14 +56,9 @@ dim(water_data)
 
 The dataset includes records from US states, territories, and outbreaks involving multiple states. Since I want to compare four geographic regions, I will focus on the 50 states and Washington, DC.
 
+
 ```{r}
-water_data$Region <- as.character(
-  state.region[match(water_data$state, state.name)]
-)
-
-water_data$Region[water_data$state == "District of Columbia"] <- "South"
-
-water_data$Region[water_data$Region == "North Central"] <- "Midwest"
+water_data$Region <- get_region(water_data$state)
 
 water_data <- water_data |>
   filter(!is.na(Region))
@@ -71,6 +66,7 @@ water_data <- water_data |>
 table(water_data$Region)
 dim(water_data)
 ```
+
 
 ## Summary Statistics
 

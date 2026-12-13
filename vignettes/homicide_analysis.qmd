@@ -1,0 +1,195 @@
+---
+title: "Regional Differences in Homicide Mortality"
+author: "William Wu"
+---
+
+## Introduction
+
+In this part of the project, I want to look at how homicide death rates differ across regions in the US. I am also interested in whether these differences have changed over time.
+
+## Data
+
+I use the cdcmurd dataset provided in the BST260 project template. The dataset contains homicide death rates and the number of deaths for each state in different years. The data was originally collected from the CDC National Center for Health Statistics (NCHS) state mortality statistics.
+
+```{r}
+library(finalproject)
+library(dplyr)
+library(ggplot2)
+
+data(cdcmurd)
+
+head(cdcmurd)
+dim(cdcmurd)
+```
+
+## Data Cleaning
+
+The original dataset contains data from 2005 and 2014 to 2024. Since there is a gap between 2005 and 2014, I will only use data from 2014 to 2024.I also remove observations with missing death rates.
+
+```{r}
+murder_data <- cdcmurd |>
+  filter(YEAR >= 2014, !is.na(Death.Rate))
+
+dim(murder_data)
+colSums(is.na(murder_data))
+```
+
+## Geographic Regions
+
+Similar to my waterborne disease analysis, I divide the states into four geographic regions.
+
+```{r}
+murder_data$Region <- get_region(murder_data$Location)
+
+table(murder_data$Region)
+```
+
+## Summary Statistics
+
+I first compare the mean and median homicide death rates across the four regions.
+
+```{r}
+murder_summary <- murder_data |>
+  group_by(Region) |>
+  summarize(
+    observations = n(),
+    mean_rate = mean(Death.Rate),
+    median_rate = median(Death.Rate),
+    sd_rate = sd(Death.Rate)
+  )
+
+murder_summary
+```
+
+## Homicide Death Rates by Region
+
+```{r}
+ggplot(murder_data, aes(x = Region, y = Death.Rate)) +
+  geom_boxplot(fill = "blue") +
+  labs(
+    title = "Homicide Death Rates by Region",
+    x = "Region",
+    y = "Death rate"
+  ) +
+  theme_minimal()
+```
+
+## Changes over Time
+
+To compare the trends, I calculate the average state-leveldeath rate for each region in each year.
+ 
+```{r}
+yearly_summary <- murder_data |>
+  group_by(YEAR, Region) |>
+  summarize(
+    mean_rate = mean(Death.Rate),
+    .groups = "drop"
+  )
+
+head(yearly_summary)
+```
+
+```{r}
+ggplot(yearly_summary,
+       aes(x = YEAR, y = mean_rate, color = Region)) +
+  geom_line() +
+  geom_point() +
+  labs(
+    title = "Homicide Death Rate Trends by Region",
+    x = "Year",
+    y = "Average state death rate",
+    color = "Region"
+  ) +
+  theme_minimal()
+```
+
+
+## Linear Regression
+
+I use a linear regression model to explore whether the change in homicide death rates over time differs across regions. The interaction between year and region allows each region to have a different slope.
+
+```{r}
+murder_data$year_centered <- murder_data$YEAR - 2014
+
+murder_data$Region <- factor(murder_data$Region)
+
+fit <- lm(Death.Rate ~ year_centered * Region,
+          data = murder_data)
+
+summary(fit)
+```
+
+
+## Results
+
+After excluding data from 2005, there were 561 observations. I removed 25 observations with missing death rates, leaving 536 observations for the analysis.
+
+The South had the highest mean homicide death rate of 10.06, while the Northeast had the lowest mean of 3.45. The Midwest and West were relatively similar, with mean death rates of 5.87 and 5.19.
+
+From the boxplot, the South also had more variation in death rates comparefile.edit("R/get_region.R")d to the other regions.
+
+Looking at the trends over time, the South had the highest average death rate throughout the study period. There was a noticeable increase from 2019 to 2021, followed by a decrease in the following years.
+
+The Northeast had relatively small changes over time. The Midwest and West showed somewhat similar patterns, with an overall increase followed by a recent decline.
+
+
+## Regression Interpretation
+
+The Midwest is the reference group in my regression model. The estimated yearly increase in death rate for the Midwest is about 0.159.
+
+To compare the slopes across regions, I add the interaction coefficients to the coefficient for year_centered.
+
+```{r}
+slopes <- data.frame(
+  Region = c("Midwest", "Northeast", "South", "West"),
+  Slope = c(
+    coef(fit)[2],
+    coef(fit)[2] + coef(fit)[6],
+    coef(fit)[2] + coef(fit)[7],
+    coef(fit)[2] + coef(fit)[8]
+  )
+)
+
+slopes
+```
+
+The South had the largest estimated yearly increase of about 0.403, while the Northeast had the smallest increase
+of about 0.014. However, the interaction between year and South had a p-value of 0.0505, which is slightly above 0.05. Therefore, I cannot conclude that the slope in the South is significantly different from the Midwest at the 5% level.The R-squared value is about 0.376, meaning that the model explains around 37.6% of the variation in homicide death rates.
+
+
+## Discussion
+
+One thing I noticed is that the South had consistently higher homicide death rates than the other regions. The difference became larger around 2020 and 2021.
+
+Although the regression shows an overall positive trend in the South, the line plot shows that the death rate did not increase every year. It actually decreased after 2021. A simple linear model may not fully capture these changes over time.
+
+## Limitations
+
+There are several limitations in this analysis. First, I calculated the average death rate across states without considering their population sizes. This means that each state has the same weight in the regional average.
+
+Second, some death rates were missing and were excluded from the analysis. This could affect the regional comparisons.
+
+Another limitation is that the same states appear in multiple years, so the observations may not be independent. This may affect the standard errors and p-values from the regression model.
+
+I also did not control for factors such as income, unemployment, or other socioeconomic conditions.
+
+## Conclusion
+
+Homicide death rates differ across regions in the US. The South had the highest average death rate, while the Northeast had the lowest.
+
+The estimated time trends also differed across regions, with the South showing the largest overall increase. However, the statistical evidence for differences in slopes was limited.
+
+This analysis helps describe regional patterns but does not explain what causes these differences.
+
+
+## AI Disclosure
+
+I used ChatGPT to help with the following two technical questions
+
+1. How can I use an interaction term in a linear regression model to compare time trends across different regions?
+
+2. How can I calculate and interpret the slope for each region from the regression coefficients?
+
+3. ChatGPT also helped me turn the repeated geographic region assignment code into a reusable R function
+
+
